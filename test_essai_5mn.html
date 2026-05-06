@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Essai – 5 minutes · Lycée Tibnine</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap');
+:root{--orange:#E8720C;--ol:#FFF3E8;--om:#FF9A45;--blue:#1565C0;--bl:#E8F0FE;--bm:#2979FF;--green:#2E7D32;--gl:#E8F5E9;--red:#C62828;--rl:#FFEBEE;--grey:#F5F5F5;--text:#1A1A2E;--shadow:0 4px 16px rgba(0,0,0,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito','Baloo 2',Arial,sans-serif;background:linear-gradient(135deg,#FFF8F3,#EEF4FF);min-height:100vh;color:var(--text);padding-bottom:60px}
+.hdr{background:linear-gradient(135deg,#2979FF,#1565C0);color:#fff;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.hdr .min{font-size:10.5px;opacity:.83;margin-bottom:2px}
+.hdr h1{font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:800;margin:5px 0 2px}
+.hdr .sub{font-size:12px;opacity:.88}
+.hdr .badge{display:inline-block;background:#FF6B00;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;margin-top:6px;letter-spacing:.5px}
+.tmr{position:sticky;top:0;z-index:100;background:#fff;border-bottom:3px solid var(--orange);display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tlbl{font-size:13px;font-weight:700;color:var(--blue)}
+.tdisp{font-family:'Baloo 2',monospace;font-size:26px;font-weight:800;color:var(--orange);letter-spacing:2px;min-width:80px;text-align:center}
+.tdisp.urg{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.tprog{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden;max-width:180px}
+.tpbar{height:100%;background:linear-gradient(90deg,var(--bm),var(--orange));border-radius:4px;transition:width 1s linear}
+.wrap{max-width:600px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ifield label{display:block;font-size:11px;font-weight:700;color:var(--blue);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.ifield input{width:100%;padding:9px 12px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;background:var(--grey);transition:border-color .2s}
+.ifield input:focus{outline:none;border-color:var(--orange);background:#fff}
+.fc{grid-column:1/-1}
+.prog{background:#fff;border-radius:12px;padding:11px 15px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;gap:12px}
+.ptxt{font-size:13px;color:#666;flex-shrink:0}
+.pbar{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--bm),var(--orange));border-radius:4px;transition:width .4s}
+.pcnt{font-weight:800;color:var(--blue);font-size:14px;flex-shrink:0}
+.shdr{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:11px;border-bottom:2px solid var(--ol)}
+.sbadge{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--om));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;flex-shrink:0}
+.stitle{font-family:'Baloo 2',sans-serif;font-size:16px;font-weight:700;color:var(--blue)}
+.ssub{font-size:12px;color:#777;margin-top:2px}
+.qcard{background:var(--grey);border-radius:12px;padding:14px;margin-bottom:13px;border-left:4px solid var(--bm);transition:border-color .2s}
+.qcard.ans{border-left-color:var(--green)}
+.qnum{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.qtxt{font-size:14px;font-weight:600;color:var(--text);margin-bottom:11px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e8e8e8;border-radius:10px;padding:10px 13px;cursor:pointer;transition:all .2s;font-size:14px}
+.opt:hover{border-color:var(--orange);background:var(--ol)}
+.opt input{display:none}
+.odot{width:18px;height:18px;border:2.5px solid #ccc;border-radius:50%;flex-shrink:0;position:relative}
+.opt.sel{border-color:var(--orange);background:var(--ol);font-weight:700}
+.opt.sel .odot{border-color:var(--orange);background:var(--orange)}
+.opt.sel .odot::after{content:'';position:absolute;top:3px;left:3px;width:8px;height:8px;border-radius:50%;background:#fff}
+.subarea{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);text-align:center}
+.btnsub{background:linear-gradient(135deg,var(--orange),#FF6B00);color:#fff;border:none;border-radius:14px;padding:14px 40px;font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(232,114,12,.4);width:100%;max-width:300px;transition:transform .2s}
+.btnsub:hover{transform:translateY(-2px)}
+.btnsub:disabled{background:#ccc;box-shadow:none;cursor:not-allowed;transform:none}
+#sub-screen{display:none;text-align:center;padding:10px 0}
+.sub-icon{font-size:68px;margin-bottom:14px}
+.sub-title{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;color:var(--green);margin-bottom:10px}
+.sub-msg{font-size:14px;color:#555;line-height:1.7}
+.sub-chip{display:inline-block;background:var(--gl);color:var(--green);border-radius:30px;padding:6px 18px;font-size:12px;font-weight:700;margin-top:12px}
+#toverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center}
+#toverlay.show{display:flex}
+.tbox{background:#fff;border-radius:20px;padding:36px 28px;text-align:center;max-width:300px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.tbox h2{font-family:'Baloo 2',sans-serif;font-size:20px;color:var(--red);margin-bottom:8px}
+.tbox p{font-size:13px;color:#666;margin-bottom:18px}
+.btntu{background:linear-gradient(135deg,var(--orange),#FF6B00);color:#fff;border:none;border-radius:12px;padding:12px 28px;font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+#teacher-fab{position:fixed;bottom:20px;right:16px;z-index:200;background:linear-gradient(135deg,var(--blue),#0D47A1);color:#fff;border:none;border-radius:50px;padding:11px 18px;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(21,101,192,.5)}
+#teacher-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 12px}
+#teacher-overlay.show{display:flex}
+.tpanel{background:#fff;border-radius:20px;width:100%;max-width:460px;overflow:hidden;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.tphdr{background:linear-gradient(135deg,var(--blue),#0D47A1);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.tphdr h2{font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:800}
+.tpclose{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.tpbody{padding:20px}
+#tp-lock{text-align:center}
+.tp-pwinput{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:12px;font-size:16px;font-family:'Nunito',sans-serif;text-align:center;letter-spacing:3px;margin-bottom:12px}
+.tp-pwinput:focus{outline:none;border-color:var(--blue)}
+.tp-pwbtn{background:linear-gradient(135deg,var(--blue),#0D47A1);color:#fff;border:none;border-radius:12px;padding:12px 28px;font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.tp-pwerr{color:var(--red);font-size:13px;margin-top:8px;display:none}
+#tp-content{display:none}
+.tp-row{margin-bottom:11px}
+.tp-row label{display:block;font-size:11px;font-weight:700;color:var(--blue);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.tp-row input,.tp-row textarea{width:100%;padding:9px 12px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;background:var(--grey)}
+.tp-row input:focus,.tp-row textarea:focus{outline:none;border-color:var(--orange);background:#fff}
+.tp-row textarea{resize:vertical;min-height:60px}
+.grade-row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.note-disp{background:linear-gradient(135deg,var(--orange),var(--om));color:#fff;border-radius:12px;padding:12px;text-align:center;margin-bottom:14px}
+.note-disp .nlbl{font-size:11px;opacity:.85;margin-bottom:2px}
+.note-disp .nval{font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:800}
+.mention-sel{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.mention-opt{border:2px solid #e0e0e0;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;background:#fff;transition:all .2s}
+.mention-opt.ms{border-color:var(--orange);background:var(--ol);color:var(--orange)}
+.btnwa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:12px;padding:13px 20px;font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:100%;box-shadow:0 4px 12px rgba(37,211,102,.35);transition:transform .2s}
+.btnwa:hover{transform:translateY(-2px)}
+.tp-hint{font-size:11px;color:#999;margin-top:8px;line-height:1.5}
+@media(max-width:400px){.igrid{grid-template-columns:1fr}.tdisp{font-size:22px}}
+</style>
+</head>
+<body>
+
+<div id="toverlay">
+  <div class="tbox">
+    <div style="font-size:56px;margin-bottom:12px">⏰</div>
+    <h2>Temps écoulé !</h2>
+    <p>Les 5 minutes sont terminées.<br>Vos réponses sont soumises automatiquement.</p>
+    <button class="btntu" id="btntu">Soumettre</button>
+  </div>
+</div>
+
+<div id="exam-wrap">
+  <div class="hdr">
+    <div class="min">🇱🇧 République Libanaise · Ministère de l'Éducation Nationale et de l'Enseignement Supérieur</div>
+    <div class="min">Lycée Public de Tibnine · Mohafazat Nabatieh</div>
+    <h1>🧪 Test d'essai – Langue Française</h1>
+    <div class="sub">Classe : SV / SG &nbsp;|&nbsp; Prof. Mariam Berry</div>
+    <div class="badge">⚡ TEST TECHNIQUE – 5 MINUTES</div>
+  </div>
+
+  <div class="tmr">
+    <span class="tlbl">⏱ Temps restant :</span>
+    <span class="tdisp" id="tdisp">05:00</span>
+    <div class="tprog"><div class="tpbar" id="tpbar" style="width:100%"></div></div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="card" style="border-top:4px solid #2979FF;background:var(--bl)">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="font-size:32px">💡</div>
+        <div>
+          <div style="font-weight:700;color:var(--blue);font-size:14px;margin-bottom:4px">Test de vérification technique</div>
+          <div style="font-size:13px;color:#444;line-height:1.5">Ce mini-test de 3 questions sert uniquement à vérifier que l'outil fonctionne correctement. Ce n'est <strong>pas</strong> l'examen officiel.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:4px solid var(--orange)">
+      <div style="font-family:'Baloo 2',sans-serif;font-size:15px;color:var(--orange);margin-bottom:14px;font-weight:700">👤 Vos informations</div>
+      <div class="igrid">
+        <div class="ifield fc">
+          <label>Nom et prénom *</label>
+          <input type="text" id="s-name" placeholder="Votre nom complet...">
+        </div>
+        <div class="ifield fc">
+          <label>Numéro WhatsApp * <span style="color:#999;font-weight:400">(pour recevoir votre résultat)</span></label>
+          <input type="tel" id="s-phone" placeholder="ex: 03 123 456">
+        </div>
+        <div class="ifield">
+          <label>Classe</label>
+          <input type="text" id="s-class" placeholder="SV / SG">
+        </div>
+      </div>
+    </div>
+
+    <div class="prog">
+      <span class="ptxt">Progression :</span>
+      <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+      <span class="pcnt" id="pcnt">0 / 3</span>
+    </div>
+
+    <div class="card">
+      <div class="shdr">
+        <div class="sbadge">QCM</div>
+        <div>
+          <div class="stitle">Choisissez la bonne réponse</div>
+          <div class="ssub">3 questions · 1 point chacune</div>
+        </div>
+      </div>
+
+      <div class="qcard" id="c-q1">
+        <div class="qnum">Question 1</div>
+        <div class="qtxt">La langue française est parlée sur combien de continents ?</div>
+        <div class="opts">
+          <label class="opt" data-q="q1" data-v="a"><input type="radio" name="q1" value="a"><span class="odot"></span>3 continents</label>
+          <label class="opt" data-q="q1" data-v="b"><input type="radio" name="q1" value="b"><span class="odot"></span>5 continents</label>
+          <label class="opt" data-q="q1" data-v="c"><input type="radio" name="q1" value="c"><span class="odot"></span>7 continents</label>
+        </div>
+      </div>
+
+      <div class="qcard" id="c-q2">
+        <div class="qnum">Question 2</div>
+        <div class="qtxt">Lequel de ces mots est un <strong>adverbe</strong> ?</div>
+        <div class="opts">
+          <label class="opt" data-q="q2" data-v="a"><input type="radio" name="q2" value="a"><span class="odot"></span>Beau</label>
+          <label class="opt" data-q="q2" data-v="b"><input type="radio" name="q2" value="b"><span class="odot"></span>Rapidement</label>
+          <label class="opt" data-q="q2" data-v="c"><input type="radio" name="q2" value="c"><span class="odot"></span>Courir</label>
+          <label class="opt" data-q="q2" data-v="d"><input type="radio" name="q2" value="d"><span class="odot"></span>Maison</label>
+        </div>
+      </div>
+
+      <div class="qcard" id="c-q3">
+        <div class="qnum">Question 3</div>
+        <div class="qtxt">« Il pleut des cordes » est un exemple de :</div>
+        <div class="opts">
+          <label class="opt" data-q="q3" data-v="a"><input type="radio" name="q3" value="a"><span class="odot"></span>Comparaison</label>
+          <label class="opt" data-q="q3" data-v="b"><input type="radio" name="q3" value="b"><span class="odot"></span>Métaphore</label>
+          <label class="opt" data-q="q3" data-v="c"><input type="radio" name="q3" value="c"><span class="odot"></span>Hyperbole</label>
+          <label class="opt" data-q="q3" data-v="d"><input type="radio" name="q3" value="d"><span class="odot"></span>Anaphore</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="subarea">
+      <p style="font-size:13px;color:#888;margin-bottom:14px">📲 Votre professeure examinera vos réponses et vous enverra votre résultat par WhatsApp.</p>
+      <button class="btnsub" id="btnsub" onclick="doSubmit()">✅ Soumettre le test</button>
+    </div>
+
+    <div id="sub-screen">
+      <div class="card" style="text-align:center;padding:36px 20px">
+        <div class="sub-icon">✅</div>
+        <div class="sub-title">Test soumis avec succès !</div>
+        <div class="sub-msg">Votre test a été transmis à <strong>Mme Mariam Berry</strong>.<br>Votre résultat vous sera envoyé par WhatsApp. 📲</div>
+        <div class="sub-chip">⏳ En attente de votre résultat</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button id="teacher-fab" onclick="openTeacher()">🔑 Espace Prof</button>
+
+<div id="teacher-overlay">
+  <div class="tpanel">
+    <div class="tphdr">
+      <h2>🏫 Espace Professeur · Mme Berry</h2>
+      <button class="tpclose" onclick="closeTeacher()">×</button>
+    </div>
+    <div class="tpbody">
+      <div id="tp-lock">
+        <p style="font-size:13px;color:#555;margin-bottom:12px;text-align:center">🔐 Mot de passe professeur :</p>
+        <input class="tp-pwinput" type="password" id="tp-pw" placeholder="••••••" onkeydown="if(event.key==='Enter')checkpw()">
+        <button class="tp-pwbtn" onclick="checkpw()">Accéder →</button>
+        <div class="tp-pwerr" id="tp-pwerr" style="text-align:center">❌ Mot de passe incorrect</div>
+      </div>
+      <div id="tp-content">
+        <div class="tp-row">
+          <label>Nom de l'élève</label>
+          <input type="text" id="tp-sname" placeholder="Nom complet de l'élève...">
+        </div>
+        <div class="tp-row">
+          <label>Numéro WhatsApp de l'élève</label>
+          <input type="tel" id="tp-sphone" placeholder="ex: 96103123456">
+        </div>
+        <div class="tp-row">
+          <div class="grade-row">
+            <div>
+              <label>Note attribuée</label>
+              <input type="number" id="tp-grade" min="0" max="3" step="0.5" placeholder="ex: 2.5" oninput="updateGrade()">
+            </div>
+            <div>
+              <label>Sur</label>
+              <input type="number" id="tp-max" value="3" readonly style="color:#999">
+            </div>
+          </div>
+        </div>
+        <div class="note-disp">
+          <div class="nlbl">Note finale</div>
+          <div class="nval" id="nval">— / 3</div>
+        </div>
+        <div class="mention-sel" id="msel">
+          <span class="mention-opt" onclick="selM(this,'🌟 Excellent')">🌟 Excellent</span>
+          <span class="mention-opt" onclick="selM(this,'👍 Très bien')">👍 Très bien</span>
+          <span class="mention-opt" onclick="selM(this,'✅ Bien')">✅ Bien</span>
+          <span class="mention-opt" onclick="selM(this,'📚 À améliorer')">📚 À améliorer</span>
+        </div>
+        <div class="tp-row">
+          <label>Remarque (facultatif)</label>
+          <textarea id="tp-comment" placeholder="Bravo ! / Bon essai ! / ..."></textarea>
+        </div>
+        <button class="btnwa" onclick="sendResult()">📲 Envoyer le résultat à l'élève</button>
+        <div class="tp-hint">⚠️ Numéro avec indicatif international (ex: 96103... pour le Liban)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var TEACHER_PHONE = '96170111736';
+var TEACHER_PW = 'berry2026';
+var CORRECT = { q1:'b', q2:'b', q3:'b' };
+var TOTAL_SEC = 300; // 5 minutes
+var EXAM_KEY = 'lycee_tibnine_test_essai_v1';
+var timerI, secLeft = TOTAL_SEC, submitted = false, selMention = '';
+
+window.onload = function() {
+  // Reset pour le test d'essai (pas de blocage car c'est un essai)
+  // localStorage.removeItem(EXAM_KEY); // Décommenter pour reset complet
+  startTimer();
+  setupOpts();
+  document.getElementById('btntu').onclick = forceSubmit;
+};
+
+function startTimer() {
+  renderTimer();
+  timerI = setInterval(function(){
+    secLeft--;
+    renderTimer();
+    if (secLeft <= 0) { clearInterval(timerI); document.getElementById('toverlay').className='show'; }
+  }, 1000);
+}
+function renderTimer() {
+  var m = Math.floor(secLeft/60), s = secLeft%60;
+  var d = document.getElementById('tdisp');
+  d.textContent = pad(m)+':'+pad(s);
+  document.getElementById('tpbar').style.width=(secLeft/TOTAL_SEC*100)+'%';
+  d.className = 'tdisp'+(secLeft<=60?' urg':'');
+}
+function pad(n){ return n<10?'0'+n:''+n; }
+function forceSubmit(){ document.getElementById('toverlay').className=''; doSubmit(); }
+
+function setupOpts() {
+  var opts = document.querySelectorAll('.opt');
+  for (var i=0;i<opts.length;i++) {
+    opts[i].addEventListener('click',(function(o){
+      return function(){
+        var q=o.getAttribute('data-q');
+        document.querySelectorAll('[data-q="'+q+'"]').forEach(function(s){s.classList.remove('sel');});
+        o.classList.add('sel');
+        o.querySelector('input').checked=true;
+        document.getElementById('c-'+q).classList.add('ans');
+        uprog();
+      };
+    })(opts[i]));
+  }
+}
+
+function uprog() {
+  var n=0;
+  for(var i=1;i<=3;i++) if(document.querySelector('input[name="q'+i+'"]:checked')) n++;
+  document.getElementById('pfill').style.width=(n/3*100)+'%';
+  document.getElementById('pcnt').textContent=n+' / 3';
+}
+
+function doSubmit() {
+  if (submitted) return;
+  var name = document.getElementById('s-name').value.trim();
+  var phone = document.getElementById('s-phone').value.trim();
+  if (!name) { alert('⚠️ Veuillez entrer votre nom.'); document.getElementById('s-name').focus(); return; }
+  if (!phone) { alert('⚠️ Veuillez entrer votre numéro WhatsApp.'); document.getElementById('s-phone').focus(); return; }
+  clearInterval(timerI);
+  submitted = true;
+  document.getElementById('btnsub').disabled = true;
+  sendToTeacher(name, phone);
+  document.querySelector('.subarea').style.display='none';
+  document.getElementById('sub-screen').style.display='block';
+  document.getElementById('sub-screen').scrollIntoView({behavior:'smooth'});
+}
+
+function sendToTeacher(name, phone) {
+  var classe = document.getElementById('s-class').value || '—';
+  var elapsed = TOTAL_SEC - secLeft;
+  var now = new Date().toLocaleTimeString('fr-LB',{hour:'2-digit',minute:'2-digit'});
+  var score = 0;
+  var lines = [];
+  var qlabels = ['Français sur nb continents','Mot adverbe','Figure de style'];
+  var opts_lbls = {
+    q1:{a:'3 continents',b:'5 continents',c:'7 continents'},
+    q2:{a:'Beau',b:'Rapidement',c:'Courir',d:'Maison'},
+    q3:{a:'Comparaison',b:'Métaphore',c:'Hyperbole',d:'Anaphore'}
+  };
+  for(var i=1;i<=3;i++) {
+    var sel = document.querySelector('input[name="q'+i+'"]:checked');
+    var ans = sel ? sel.value : '—';
+    var ok = ans===CORRECT['q'+i];
+    if(ok) score++;
+    lines.push('Q'+i+' ('+qlabels[i-1]+'): '+(opts_lbls['q'+i][ans]||'—')+' '+(ok?'✅':'❌'));
+  }
+  var msg = '🧪 *TEST D\'ESSAI REÇU*\n' +
+    '─────────────────\n' +
+    '👤 *'+name+'*\n' +
+    '📱 Tél : '+phone+'\n' +
+    '🏫 Classe : '+classe+'\n' +
+    '🕐 Heure : '+now+' · Durée : '+pad(Math.floor(elapsed/60))+'min'+pad(elapsed%60)+'s\n' +
+    '─────────────────\n' +
+    '📊 Score auto : *'+score+'/3*\n' +
+    '─────────────────\n' +
+    lines.join('\n') + '\n' +
+    '─────────────────\n' +
+    '✍️ Utilisez l\'espace professeur pour envoyer la note.';
+  window.open('https://wa.me/'+TEACHER_PHONE+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function openTeacher(){ document.getElementById('teacher-overlay').className='show'; }
+function closeTeacher(){ document.getElementById('teacher-overlay').className=''; document.getElementById('tp-pw').value=''; document.getElementById('tp-pwerr').style.display='none'; }
+function checkpw(){
+  if(document.getElementById('tp-pw').value===TEACHER_PW){
+    document.getElementById('tp-lock').style.display='none';
+    document.getElementById('tp-content').style.display='block';
+    document.getElementById('tp-pwerr').style.display='none';
+  } else {
+    document.getElementById('tp-pwerr').style.display='block';
+    document.getElementById('tp-pw').value='';
+  }
+}
+function updateGrade(){
+  var g=parseFloat(document.getElementById('tp-grade').value);
+  document.getElementById('nval').textContent=(!isNaN(g)?g:'—')+' / 3';
+  if(!isNaN(g)){
+    var m=g>=3?'🌟 Excellent':g>=2?'👍 Très bien':g>=1?'✅ Bien':'📚 À améliorer';
+    document.querySelectorAll('.mention-opt').forEach(function(el){el.classList.remove('ms');if(el.textContent===m){el.classList.add('ms');selMention=m;}});
+  }
+}
+function selM(el,val){
+  document.querySelectorAll('.mention-opt').forEach(function(e){e.classList.remove('ms');});
+  el.classList.add('ms'); selMention=val;
+}
+function sendResult(){
+  var sn=document.getElementById('tp-sname').value.trim();
+  var sp=document.getElementById('tp-sphone').value.trim().replace(/\s/g,'').replace('+','');
+  var g=document.getElementById('tp-grade').value;
+  var com=document.getElementById('tp-comment').value.trim();
+  if(!sn){alert('⚠️ Entrez le nom de l\'élève');return;}
+  if(!sp){alert('⚠️ Entrez le numéro WhatsApp de l\'élève');return;}
+  if(!g){alert('⚠️ Entrez la note');return;}
+  var now=new Date().toLocaleDateString('fr-LB');
+  var msg='🧪 *RÉSULTAT DE VOTRE TEST D\'ESSAI*\n' +
+    '─────────────────\n' +
+    'Lycée Public de Tibnine · Français\n' +
+    '─────────────────\n' +
+    'Bonjour *'+sn+'* 👋\n\n' +
+    '📊 *Note : '+g+' / 3*\n' +
+    (selMention?selMention+'\n':'') +
+    (com?'\n💬 '+com+'\n':'') +
+    '\n─────────────────\n' +
+    '📅 '+now+' · ✍️ *Prof. Mariam Berry*\n' +
+    'Lycée Public de Tibnine\n\n' +
+    '✅ L\'examen officiel commencera bientôt !';
+  window.open('https://wa.me/'+sp+'?text='+encodeURIComponent(msg),'_blank');
+}
+document.getElementById('teacher-overlay').addEventListener('click',function(e){if(e.target===this)closeTeacher();});
+</script>
+</body>
+</html>
